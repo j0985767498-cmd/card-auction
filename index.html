@@ -843,92 +843,113 @@ button{font-family:inherit}
 #gacha .event-progress-text{white-space:nowrap}
 
 
-/* ===== 戰前準備・編隊 v2（2026-12-17 Gemini 稿；CSS 收在 #prep） ===== */
+/* ===== 戰前準備・編隊 v3（2026-12-17 ChatGPT 稿；卡池改成搜尋＋下拉篩選） ===== */
 #prep{padding:0;gap:0;justify-content:flex-start;align-items:stretch;text-align:left;font-family:var(--sans)}
-#prep .prep-screen{position:relative;width:calc(100 * var(--vw));height:calc(100 * var(--vh));padding:max(6px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+#prep .prep-screen{position:relative;width:calc(100 * var(--vw));height:calc(100 * var(--vh));padding:max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
   display:flex;flex-direction:column;gap:calc(1.2 * var(--vh));background:linear-gradient(180deg,rgba(26,16,10,.12) 0%,rgba(26,16,10,.42) 100%),var(--bg_lobby) center/cover no-repeat}
-#prep .top-bar{flex:none;height:calc(12 * var(--vh));min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:var(--vw)}
+#prep .top-bar{flex:none;height:calc(11 * var(--vh));min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:var(--vw)}
 #prep .top-left{display:flex;align-items:center;gap:calc(1.2 * var(--vw));min-width:0}
-#prep .back-btn{height:40px;padding:0 14px 0 5px;border-radius:999px;border:1.5px solid #e3c98a;background:linear-gradient(180deg,#5c3c22 0%,#2a1a0f 100%);color:#fff;
+#prep .back-btn{height:38px;padding:0 14px 0 5px;border-radius:999px;border:1.5px solid #e3c98a;background:linear-gradient(180deg,#5c3c22 0%,#2a1a0f 100%);color:#fff;
   font-family:var(--serif);font-size:clamp(13px,calc(3.6 * var(--vh)),16px);font-weight:900;letter-spacing:.1em;display:flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.5)}
-#prep .back-ico{width:30px;height:30px;border-radius:50%;border:1px solid #e3c98a;background:#2a1a0f;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:#f6e3b4}
+#prep .back-ico{width:28px;height:28px;border-radius:50%;border:1px solid #e3c98a;background:#2a1a0f;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:#f6e3b4}
 #prep .screen-title{font-size:clamp(18px,calc(6 * var(--vh)),28px);white-space:nowrap}
 #prep .top-right{display:flex;align-items:center;gap:calc(.8 * var(--vw))}
-#prep .currency-pill{height:34px;min-width:100px;padding:0 4px 0 8px;border-radius:999px;background:rgba(20,13,10,.62);border:1px solid rgba(227,201,138,.75);display:flex;align-items:center;gap:6px}
+#prep .currency-pill{height:32px;min-width:96px;padding:0 4px 0 8px;border-radius:999px;background:rgba(20,13,10,.62);border:1px solid rgba(227,201,138,.75);display:flex;align-items:center;gap:6px}
 #prep .currency-pill:nth-child(3){padding-right:12px}
 #prep .currency-pill .ci{width:20px;height:20px}
 #prep .currency-val{flex:1;text-align:right;font-size:clamp(12px,calc(3.1 * var(--vh)),14px);font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
 .bare-ib{width:40px;height:40px;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .bare-ib i{width:28px;height:28px;background:center/contain no-repeat;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+@media (max-width:720px),(orientation:portrait) and (max-height:720px){#prep .screen-title{font-size:16px}#prep .currency-pill{min-width:80px}#prep .top-right{gap:4px}}
 #prep .brown-panel{background:rgba(44,28,18,.86);border:1.5px solid #e3c98a;border-radius:14px;box-shadow:0 5px 18px rgba(0,0,0,.55),inset 0 0 0 3px rgba(227,201,138,.07)}
-#prep .squad-panel{flex:none;height:calc(38 * var(--vh));padding:calc(1 * var(--vh)) calc(1.2 * var(--vw));display:flex;flex-direction:column;gap:calc(.8 * var(--vh))}
-#prep .squad-header-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--vw);min-height:28px}
-#prep .preset-tabs{display:flex;gap:3px;min-width:0;overflow-x:auto;touch-action:pan-x;scrollbar-width:none}
-#prep .preset-btn{min-width:30px;height:clamp(26px,calc(7.4 * var(--vh)),32px);padding:0 6px;border-radius:7px;border:1px solid #b8893a;background:linear-gradient(180deg,#5c3c22,#2a1a0f);color:#e5d8c8;
+#prep .prep-body{flex:1;min-height:0;display:flex;gap:calc(1 * var(--vw))}
+#prep .sec-title{flex:none;font-family:var(--serif);font-weight:900;font-size:clamp(13px,calc(4 * var(--vh)),18px);color:#f6e3b4;letter-spacing:.12em;text-shadow:0 1px 2px #1a0d05;text-align:center}
+/* 左：大招＋開始對戰 */
+#prep .ult-col{flex:none;width:calc(19 * var(--vw));padding:calc(1.4 * var(--vh)) calc(.8 * var(--vw));display:flex;flex-direction:column;gap:calc(1.2 * var(--vh))}
+#prep .ult-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(1.2 * var(--vh)) 4px;justify-items:center}
+#prep .ult-option{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:0;border:0;background:none;color:#e5d8c8;font-size:clamp(10px,calc(3 * var(--vh)),13px);font-weight:900;cursor:pointer;position:relative}
+#prep .ult-option img{width:clamp(34px,calc(12 * var(--vh)),54px);height:clamp(34px,calc(12 * var(--vh)),54px);object-fit:contain;border-radius:50%;transition:filter .15s}
+#prep .ult-option.active img{filter:drop-shadow(0 0 6px #ffe7a0) drop-shadow(0 0 2px #fff)}
+#prep .ult-option.active span{color:#ffe08a}
+#prep .ult-option span{white-space:nowrap}
+#prep .ult-option .ult-lv{display:none}
+#prep .ult-option.locked img{filter:grayscale(1) brightness(.5)}
+#prep .ult-option.locked::after{content:'';position:absolute;right:8%;top:calc(clamp(34px,calc(12 * var(--vh)),54px) * .55);width:16px;height:16px;background:var(--icon_lock) center/contain no-repeat;filter:drop-shadow(0 0 2px #000)}
+#prep .ult-option.locked .ult-lv{display:block;font-size:9px;color:#b5a392;line-height:1}
+#prep #prepGo{margin-top:auto;width:100%;height:clamp(40px,calc(13 * var(--vh)),54px);border:0 solid transparent;border-image:var(--btn_gold_wide) 0 138 fill / 0 34px stretch;background:none;
+  color:#241506;font-family:var(--serif);font-size:clamp(15px,calc(5 * var(--vh)),21px);font-weight:900;letter-spacing:.16em;cursor:pointer;filter:drop-shadow(0 0 8px rgba(227,201,138,.5)) drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+#prep #prepGo:active{transform:scale(.97)}
+#prep #prepGo.dis{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
+/* 右上：編隊 */
+#prep .main-col{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(1.2 * var(--vh))}
+#prep .squad-panel{flex:1;min-height:0;padding:calc(1.2 * var(--vh)) calc(1 * var(--vw));display:flex;flex-direction:column;gap:calc(1 * var(--vh))}
+#prep .squad-head{flex:none;display:flex;align-items:center;gap:6px}
+#prep .preset-tabs{flex:1;display:flex;gap:3px;min-width:0;overflow-x:auto;touch-action:pan-x;scrollbar-width:none}
+#prep .preset-tabs::-webkit-scrollbar{display:none}
+#prep .preset-btn{min-width:28px;height:clamp(26px,calc(7.6 * var(--vh)),32px);padding:0 6px;border-radius:7px;border:1px solid #b8893a;background:linear-gradient(180deg,#5c3c22,#2a1a0f);color:#e5d8c8;
   font:900 12px var(--sans);cursor:pointer;flex:none;position:relative;font-variant-numeric:tabular-nums}
 #prep .preset-btn::before{content:'';position:absolute;inset:-6px -1px}
-#prep .preset-btn.active{border-color:#f6e3b4;background:linear-gradient(180deg,#8a6240,#4a3020);color:#f6e3b4;box-shadow:0 0 10px rgba(227,201,138,.45)}
+#prep .preset-btn.active{border-color:#f6e3b4;background:linear-gradient(180deg,#f3dc9c,#b8893a);color:#241506;box-shadow:0 0 10px rgba(227,201,138,.45)}
 #prep .preset-btn.bad{opacity:.7}
-#prep .squad-status-group{display:flex;align-items:center;gap:6px;flex:none}
-#prep #prepSeries{display:flex;gap:4px}
-#prep .synergy-pill{padding:2px 9px;border-radius:999px;background:rgba(22,14,11,.9);border:1px solid #b8893a;font-size:clamp(10px,calc(2.6 * var(--vh)),12px);font-weight:900;white-space:nowrap}
-#prep .tier1-check{padding:2px 9px;border-radius:999px;font-size:clamp(10px,calc(2.6 * var(--vh)),12px);font-weight:900;white-space:nowrap;background:rgba(58,43,24,.9);border:1px solid #e3c98a;color:#f6e3b4}
-#prep .auto-btn{height:clamp(24px,calc(7 * var(--vh)),30px);padding:0 10px;border-radius:999px;border:1px solid #f6e3b4;background:linear-gradient(180deg,#f3dc9c,#b8893a);color:#3a2410;font:900 clamp(10px,calc(2.8 * var(--vh)),12px) var(--sans);white-space:nowrap;cursor:pointer;position:relative;flex:none;box-shadow:0 0 8px rgba(227,201,138,.35)}
+#prep #prepSeries{display:flex;gap:4px;flex:none}
+#prep .synergy-pill{padding:3px 9px;border-radius:999px;background:rgba(22,14,11,.9);border:1px solid #b8893a;font-size:clamp(10px,calc(2.9 * var(--vh)),12px);font-weight:900;white-space:nowrap}
+#prep .tier1-check{flex:none;padding:3px 9px;border-radius:999px;font-size:clamp(10px,calc(2.9 * var(--vh)),12px);font-weight:900;white-space:nowrap;background:rgba(30,60,30,.9);border:1px solid #8fd88f;color:#c9f5c9}
+#prep .tier1-check.warn{background:rgba(74,22,22,.9);border-color:#ff6a3a;color:#ffb49a}
+#prep .auto-btn{flex:none;height:clamp(28px,calc(8 * var(--vh)),34px);padding:0 12px;border-radius:999px;border:1px solid #f6e3b4;background:linear-gradient(180deg,#f3dc9c,#b8893a);color:#3a2410;font:900 clamp(11px,calc(3.2 * var(--vh)),13px) var(--sans);white-space:nowrap;cursor:pointer;position:relative;box-shadow:0 0 8px rgba(227,201,138,.35)}
 #prep .auto-btn::before{content:'';position:absolute;inset:-6px -2px}
 #prep .auto-btn.ask{background:linear-gradient(180deg,#ff9a6a,#b84a2a);color:#fff;border-color:#ffd0b0}
-#prep .tier1-check.warn{background:rgba(74,22,22,.9);border-color:#ff6a3a;color:#ffb49a}
-#prep #edGrid{flex:1;min-height:0;margin:0 auto;display:grid;grid-template-columns:repeat(5,calc(21.4 * var(--vh)));grid-template-rows:repeat(2,1fr);gap:calc(1 * var(--vh)) calc(1.4 * var(--vh));touch-action:none;user-select:none;-webkit-user-select:none}
-#prep #edGrid .card{width:100%;height:100%;cursor:grab}
-#prep #edGrid img{-webkit-user-drag:none;pointer-events:none}
-#prep #edGrid .card.empty{border:1.5px dashed rgba(227,201,138,.55);border-radius:9px;background:rgba(20,12,9,.5);display:flex;align-items:center;justify-content:center}
-#prep #edGrid .card.empty::before{content:'+';color:rgba(227,201,138,.55);font-size:calc(5 * var(--vh));font-weight:300;border:0;position:static}
-#prep #edGrid .card.sel{transform:translateY(-3px);filter:drop-shadow(0 0 8px rgba(246,227,180,.85))}
-#prep #edGrid .card.empty.sel{border-style:solid;border-color:#f6e3b4}
-#prep #edGrid .card.over{outline:2px dashed #f6e3b4;outline-offset:2px;border-radius:9px}
-#prep #edGrid .card.dragging{opacity:.35}
-#prep #edGrid .rm{display:none}
-#prep #edGrid .card.sel .rm{display:flex}
-#prep #edGrid .card .rm{position:absolute;right:-7px;top:-7px;z-index:6;width:24px;height:24px;border-radius:50%;border:1.5px solid #f6e3b4;background:#2b1812;color:#f6e3b4;
-  font-size:13px;font-weight:900;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.8)}
-#prep .bottom-workspace{flex:1;min-height:0;display:flex;gap:calc(1.2 * var(--vw))}
-#prep .prep-left-col{width:calc(34 * var(--vw));flex:none;padding:calc(1.1 * var(--vh)) calc(1.1 * var(--vw));display:flex;flex-direction:column;justify-content:space-between;gap:calc(.6 * var(--vh))}
-#prep .sub-section-title{font-size:clamp(10px,calc(2.6 * var(--vh)),12px);font-weight:900;color:#f6e3b4;margin-bottom:2px}
-@media (max-width:720px),(orientation:portrait) and (max-height:720px){#prep .screen-title{font-size:16px}#prep .currency-pill{min-width:84px}#prep .top-right{gap:4px}}
-#prep .ult-row,#prep .mode-row{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(.5 * var(--vw))}
-#prep .ult-row{grid-template-columns:repeat(5,1fr)}
-#prep .ult-row .ult-option{flex-direction:column;gap:0;height:clamp(40px,calc(12 * var(--vh)),52px);position:relative}
-#prep .ult-option .ult-lv{display:none}
-#prep .ult-option.locked{filter:grayscale(.6) brightness(.75)}
-#prep .ult-option.locked img,#prep .ult-option.locked span{display:none}
-#prep .ult-option.locked .ult-lv{display:block;font-size:10px;color:#f6e3b4;padding-top:18px;background:var(--icon_lock) center top/auto 16px no-repeat}
-#prep .ult-option,#prep .mode-option{height:clamp(30px,calc(9 * var(--vh)),40px);padding:0 4px;border-radius:10px;border:1.5px solid #b8893a;background:linear-gradient(180deg,#5c3c22,#2a1a0f);
-  color:#e5d8c8;font-size:clamp(11px,calc(2.9 * var(--vh)),13px);font-weight:900;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;line-height:1.1}
-#prep .mode-option{flex-direction:column;gap:0}
-#prep .ult-option img{width:clamp(18px,calc(6 * var(--vh)),24px);height:clamp(18px,calc(6 * var(--vh)),24px);object-fit:contain}
-#prep .ult-option.active,#prep .mode-option.active{border-color:#f6e3b4;background:linear-gradient(180deg,#8a6240,#4a3020);color:#f6e3b4;box-shadow:0 0 12px rgba(227,201,138,.5)}
-#prep .mode-option.disabled{opacity:.6}
-#prep .mode-option small{font-size:9px;color:#b5a392}
-#prep .left-footer-actions{display:flex;justify-content:flex-end}
-#prep .btn-main-gold{width:100%;height:clamp(36px,calc(10.5 * var(--vh)),46px);border:0 solid transparent;border-image:var(--btn_gold_wide) 0 138 fill / 0 40px stretch;background:none;
-  color:#241506;font-family:var(--serif);font-size:clamp(14px,calc(4 * var(--vh)),17px);font-weight:900;letter-spacing:.12em;cursor:pointer;text-shadow:0 1px 0 rgba(255,248,228,.7);
-  filter:drop-shadow(0 0 8px rgba(227,201,138,.5)) drop-shadow(0 3px 6px rgba(0,0,0,.4))}
-#prep .btn-main-gold:active{transform:scale(.97)}
-#prep .btn-main-gold.dis{filter:grayscale(.8) brightness(.7);cursor:not-allowed}
-#prep .roster-right-col{flex:1;min-width:0;padding:calc(1.1 * var(--vh)) calc(1.1 * var(--vw));display:flex;flex-direction:column;gap:calc(.8 * var(--vh));container-type:inline-size}
-#prep .roster-filters-top{flex:none;display:flex;align-items:center;gap:4px 8px;flex-wrap:wrap}
-#prep .nation-tabs{display:flex;gap:4px}
-#prep .nation-tab{min-width:clamp(56px,calc(8 * var(--vw)),80px);height:clamp(28px,calc(8.4 * var(--vh)),34px);padding:0 8px;border:0;background:var(--tab_off) center/100% 100% no-repeat;color:var(--nc);
-  font-family:var(--serif);font-size:clamp(11px,calc(3 * var(--vh)),13px);font-weight:900;cursor:pointer;text-shadow:0 1px 2px #1a0d05,0 0 8px color-mix(in srgb,var(--nc) 45%,transparent)}
-#prep .nation-tab.active{background-image:var(--tab_on);color:#241506;text-shadow:0 1px 0 rgba(255,248,228,.6)}
-#prep .filter-group{display:flex;gap:2px}
-#prep .chip-btn{min-width:24px;height:clamp(24px,calc(7 * var(--vh)),30px);padding:0 5px;border-radius:6px;border:1px solid #b8893a;background:rgba(22,14,11,.9);color:#e5d8c8;font-size:11px;font-weight:900;cursor:pointer;position:relative}
-#prep .chip-btn::before{content:'';position:absolute;inset:-6px -1px}
-#prep .chip-btn.active{border-color:#f6e3b4;background:rgba(227,201,138,.28);color:#f6e3b4}
-#prep .roster-grid{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:calc((100cqw - 34px) / 5 * 11.4 / 16);gap:calc(1 * var(--vh)) 6px;padding:3px;align-content:start}
-#prep .roster-grid .card{width:100%;height:100%;cursor:pointer}
-#prep .roster-grid .card.on{box-shadow:none;filter:none}
-#prep .roster-grid .card.on::after{content:'出戰中';position:absolute;inset:0;right:auto;bottom:auto;width:100%;height:100%;border-radius:8px;background:rgba(20,12,9,.66);color:#f6e3b4;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:5}
-#prep .roster-grid .empty-note{grid-column:1/-1;opacity:.75;font-size:12px;padding:8px}
+#prep #edGrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:calc(1.6 * var(--vh)) calc(1 * var(--vw));touch-action:none;user-select:none;-webkit-user-select:none}
+#prep #edGrid .pc{width:100%;height:100%;cursor:grab}
+#prep #edGrid .pc.sel{outline:2px solid #fff;outline-offset:2px;box-shadow:0 0 14px rgba(255,255,255,.7)}
+#prep #edGrid .pc.over{outline:2px dashed #f6e3b4;outline-offset:2px}
+#prep #edGrid .pc.dragging{opacity:.35}
+#prep .pc .rm{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;border:1px solid #fff;background:#b83a2a;color:#fff;font-size:12px;font-weight:900;z-index:8;display:none;align-items:center;justify-content:center;padding:0;cursor:pointer}
+#prep .pc .rm::before{content:'';position:absolute;inset:-8px}
+#prep #edGrid .pc.sel .rm{display:flex}
+/* 右下：卡池（搜尋＋下拉篩選，卡片橫向一排） */
+#prep .pool-col{flex:none;height:calc(33 * var(--vh));padding:calc(1 * var(--vh)) calc(.9 * var(--vw));display:flex;flex-direction:column;gap:calc(.8 * var(--vh));min-height:0}
+#prep .pool-head{flex:none;display:flex;align-items:center;gap:6px;min-width:0}
+#prep .pool-search{flex:1;min-width:70px;max-width:180px}
+#prep .pool-search input{width:100%;height:clamp(26px,calc(7.6 * var(--vh)),32px);padding:0 8px 0 26px;border-radius:999px;border:1px solid #b8893a;color:#fff;font:700 12px var(--sans);outline:none;user-select:text;-webkit-user-select:text;
+  background:rgba(14,9,6,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e3c98a' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l5.5 5.5'/%3E%3C/svg%3E") 8px center/14px no-repeat}
+#prep .pool-search input:focus{border-color:#f6e3b4}
+#prep .pool-filters{flex:none;display:flex;gap:4px}
+#prep .pool-filters select{width:clamp(58px,calc(10.5 * var(--vw)),96px);height:clamp(26px,calc(7.6 * var(--vh)),32px);padding:0 16px 0 7px;border-radius:8px;border:1px solid #b8893a;color:#f6e3b4;font:900 11px var(--sans);outline:none;cursor:pointer;-webkit-appearance:none;appearance:none;
+  background:rgba(14,9,6,.85) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23e3c98a'/%3E%3C/svg%3E") right 5px center/7px no-repeat}
+#prep .pool-filters select.on{border-color:#f6e3b4;background-color:rgba(120,86,40,.55)}
+#prep .pool-filters option{background:#2a1a0f;color:#fff}
+#prep .pool-count{flex:none;font-size:11px;font-weight:700;color:#b5a392;white-space:nowrap}
+#prep .pool-row{flex:1;min-height:0;display:flex;align-items:stretch;gap:4px}
+#prep .pool-arr{flex:none;width:22px;border:0;background:none;color:#f6e3b4;font-size:26px;font-weight:900;cursor:pointer;padding:0;text-shadow:0 0 4px #000}
+#prep .roster-grid{flex:1;min-width:0;display:flex;gap:calc(.8 * var(--vw));overflow-x:auto;overflow-y:hidden;touch-action:pan-x;scroll-behavior:smooth;scrollbar-width:none;padding:2px}
+#prep .roster-grid::-webkit-scrollbar{display:none}
+#prep .roster-grid .pc{height:100%;aspect-ratio:1.05;flex:none;cursor:pointer}
+#prep .roster-grid .pc.on::after{content:'出戰中';position:absolute;left:3px;right:3px;bottom:3px;height:calc(5.4 * var(--vh));border-radius:0 0 6px 6px;background:linear-gradient(180deg,#f3dc9c,#b8893a);color:#241506;font-size:clamp(10px,calc(3 * var(--vh)),13px);font-weight:900;display:flex;align-items:center;justify-content:center;z-index:7}
+#prep .roster-grid .pc.on>img{filter:brightness(.6)}
+#prep .roster-grid .empty-note{opacity:.75;font-size:12px;padding:8px;white-space:nowrap}
+/* 新版卡片 .pc（框色＝稀有度） */
+.pc{position:relative;border-radius:9px;padding:3px;background:var(--pf);box-shadow:0 0 10px var(--pg),0 3px 8px rgba(0,0,0,.55);flex:none}
+.pc>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:6px;background:#140e09}
+.pc[data-fr="N"]{--pf:linear-gradient(160deg,#eef0f4,#8b929e 45%,#565c66);--pg:rgba(200,205,215,.25);--rc:#e6e9ee}
+.pc[data-fr="R"]{--pf:linear-gradient(160deg,#bfe4ff,#3f8fe0 45%,#1d4f9a);--pg:rgba(90,170,255,.45);--rc:#8fd0ff}
+.pc[data-fr="SR"]{--pf:linear-gradient(160deg,#ecd2ff,#a35ce6 45%,#5a2a9a);--pg:rgba(190,120,255,.5);--rc:#dcb0ff}
+.pc[data-fr="UR"]{--pf:linear-gradient(160deg,#fff3c4,#f0b93a 45%,#a6680f);--pg:rgba(255,200,80,.6);--rc:#ffd772}
+.pc[data-fr="LR"]{--pf:conic-gradient(from 210deg,#ff9bd0,#ffe08a,#9ff0ff,#b9a2ff,#ff9bd0);--pg:rgba(200,235,255,.75);--rc:#ffffff}
+.pc-cost{position:absolute;left:5px;top:5px;z-index:4;display:flex;align-items:center;gap:2px;height:clamp(15px,calc(5 * var(--vh)),21px);padding:0 5px 0 3px;border-radius:999px;background:rgba(10,6,4,.85);border:1px solid rgba(255,224,138,.7);
+  color:#ffe08a;font-size:clamp(10px,calc(3.1 * var(--vh)),13px);font-weight:900;font-variant-numeric:tabular-nums}
+.pc-cost .coin{width:1.1em;height:1.1em}
+.pc-rar{position:absolute;left:6px;top:calc(clamp(15px,calc(5 * var(--vh)),21px) + 5px);z-index:4;font-family:var(--sans);font-style:italic;font-weight:900;letter-spacing:-.02em;font-size:clamp(14px,calc(5.4 * var(--vh)),24px);line-height:1;color:var(--rc);
+  -webkit-text-stroke:.6px #1a0d05;text-shadow:0 0 4px rgba(0,0,0,.9),0 0 8px var(--pg)}
+.pc[data-fr="LR"] .pc-rar{background:linear-gradient(180deg,#fff,#ffd6f0 40%,#b7f3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pc-tier{position:absolute;right:5px;top:5px;z-index:4;min-width:20px;height:clamp(15px,calc(5 * var(--vh)),21px);padding:0 4px;border-radius:5px;background:rgba(10,6,4,.85);border:1px solid rgba(227,201,138,.6);color:#f6e3b4;
+  font-family:var(--serif);font-size:clamp(9px,calc(2.8 * var(--vh)),12px);font-weight:900;display:flex;align-items:center;justify-content:center}
+.pc-no{position:absolute;right:5px;top:calc(clamp(15px,calc(5 * var(--vh)),21px) + 8px);z-index:4;width:18px;height:18px;border-radius:50%;background:rgba(10,6,4,.8);color:#fff;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pc-nm{position:absolute;left:3px;right:3px;bottom:3px;z-index:4;display:flex;align-items:center;gap:3px;padding:3px 4px;border-radius:0 0 6px 6px;background:linear-gradient(0deg,rgba(10,6,4,.95),rgba(10,6,4,.75))}
+.pc>.role-i{position:absolute;right:5px;top:calc(clamp(15px,calc(5 * var(--vh)),21px) + 8px);z-index:4;width:clamp(16px,calc(5.4 * var(--vh)),24px);height:clamp(16px,calc(5.4 * var(--vh)),24px);border-radius:5px;background:rgba(10,6,4,.75) center/80% no-repeat;border:1px solid rgba(227,201,138,.55)}
+.pc-nm span{flex:1;min-width:0;text-align:center;font-size:clamp(10px,calc(3.4 * var(--vh)),14px);letter-spacing:-.02em;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc.empty{background:rgba(14,9,6,.6);box-shadow:none;border:1.5px dashed rgba(227,201,138,.5);padding:0;display:flex;align-items:center;justify-content:center;color:rgba(227,201,138,.6);font-size:20px;font-weight:900}
+.pc.ghost{transform:scale(1.06);filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+#prep .roster-grid .pc-rar{font-size:clamp(12px,calc(4.2 * var(--vh)),18px)}
 /* ===== 收藏圖鑑 v2（2026-12-17 Gemini 圖鑑稿；資料接遊戲卡片） ===== */
 #coll{padding:0;gap:0;justify-content:flex-start;align-items:stretch;text-align:left;font-family:var(--sans)}
 #coll .codex-screen{position:relative;width:calc(100 * var(--vw));height:calc(100 * var(--vh));padding:max(6px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
@@ -1082,6 +1103,71 @@ i.coin{display:inline-block;width:1em;height:1em;background:var(--icon_coin) cen
 .card .role{right:calc(.35 * var(--vh))!important;top:calc(.3 * var(--vh))!important;width:calc(2.5 * var(--vh))!important;height:calc(2.5 * var(--vh))!important;background-color:rgba(10,6,4,.75);border-radius:calc(.5 * var(--vh));background-size:82%;border:1px solid rgba(227,201,138,.6)}
 .card.lock .rt{opacity:.75}
 .card.lock::after{background-position:center 46%!important;padding-top:calc(5.6 * var(--vh))!important;background-size:auto calc(2.8 * var(--vh))!important}
+
+#bSet{position:fixed;top:calc(19 * var(--vh));right:max(calc(1.4 * var(--vh)),env(safe-area-inset-right));z-index:4;display:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--champ);background:rgba(28,18,12,.85);
+  align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+#bSet i{width:28px;height:28px;background:center/contain no-repeat}
+#bPop{z-index:20}
+.bdlg{gap:calc(2 * var(--vh))}
+.bdlg .dlg-act .btn-red{flex:1;min-width:0}
+.btn-red.dark{background:linear-gradient(180deg,#5c3c22,#2a1a0f);border-color:#e3c98a;box-shadow:0 4px 12px rgba(0,0,0,.6)}
+.b-aud{width:100%;display:flex;gap:calc(1.4 * var(--vw))}
+.set-tg2{flex:1;height:40px;border-radius:999px;border:1.5px solid #e3c98a;background:linear-gradient(180deg,#e3c98a,#b8893a);color:#241506;font-weight:900;font-size:clamp(12px,calc(3.4 * var(--vh)),14px);cursor:pointer}
+.set-tg2.off{background:rgba(22,14,11,.92);border-color:#b8893a;color:#b5a392}
+#bResume{width:100%}
+
+/* 出兵列改用編隊同款卡片 .pc（2026-12-17） */
+#hand .pc{width:100%;height:100%;padding:2px;cursor:pointer;transition:transform .12s}
+#hand .pc>img{object-position:50% 22%}
+#hand .pc .pc-cost{left:4px;top:4px;height:calc(3.6 * var(--vh));font-size:calc(2.2 * var(--vh));padding:0 calc(.7 * var(--vh)) 0 calc(.4 * var(--vh))}
+#hand .pc .pc-rar{left:auto;right:5px;top:3px;font-size:calc(3.8 * var(--vh))}
+#hand .pc .pc-nm{padding:1px 3px}
+#hand .pc>.role-i{top:auto;bottom:calc(3.6 * var(--vh));right:4px;width:calc(3.4 * var(--vh));height:calc(3.4 * var(--vh))}
+#hand .pc .pc-nm span{font-size:calc(2 * var(--vh))}
+#hand .pc .cd{position:absolute;inset:2px;border-radius:6px;z-index:2;pointer-events:none;display:none}
+#hand .pc.cooling .cd{display:block}
+#hand .pc .cdt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(4.2 * var(--vh));font-weight:900;color:#fff;z-index:5;text-shadow:0 0 6px #000,0 0 3px #000;pointer-events:none}
+#hand .pc.poor>img{filter:grayscale(.75) brightness(.6)}
+#hand .pc.lock>img{filter:grayscale(1) brightness(.28)}
+#hand .pc.lock{--pf:linear-gradient(160deg,#6a6a70,#35353a);--pg:transparent}
+#hand .pc.lock .pc-cost,#hand .pc.lock .pc-rar{opacity:.55}
+#hand .pc.lock>.role-i{display:none}
+#hand .pc.lock::after{content:attr(data-lock);position:absolute;inset:0 0 calc(3 * var(--vh)) 0;z-index:5;display:flex;align-items:center;justify-content:center;gap:4px;font-family:var(--serif);font-size:calc(3 * var(--vh));font-weight:900;color:#f6e3b4;
+  text-shadow:0 0 4px #000;padding-left:calc(4 * var(--vh));background:var(--icon_lock) calc(50% - calc(3.4 * var(--vh))) 50%/auto calc(3.4 * var(--vh)) no-repeat;pointer-events:none}
+#hand .pc.sel{transform:translateY(-3px)}
+#hand .pc:active{transform:scale(.96)}
+
+/* 戰前準備卡片 v4（2026-12-17 ChatGPT 稿 2）：稀有度牌在上方正中、左上國家徽章、右上兵種、底部名牌＋價格 */
+#prep .pc>img{object-position:50% 25%}
+#prep .pc-rar{left:50%;top:0;transform:translateX(-50%);min-width:34%;text-align:center;padding:1px 6px 2px;border-radius:0 0 8px 8px;background:linear-gradient(180deg,rgba(10,6,4,.95),rgba(10,6,4,.75));
+  border:1px solid var(--rc);border-top:0;font-size:clamp(12px,calc(4.4 * var(--vh)),19px);-webkit-text-stroke:0;text-shadow:0 0 6px var(--pg)}
+#prep .pc-nat{position:absolute;left:4px;top:4px;z-index:4;width:clamp(18px,calc(6.4 * var(--vh)),28px);height:clamp(18px,calc(6.4 * var(--vh)),28px);border-radius:50%;background:rgba(10,6,4,.8) center/72% no-repeat;border:1px solid rgba(227,201,138,.7)}
+#prep .pc>.role-i{top:4px;right:4px}
+#prep .pc-nm{bottom:calc(clamp(15px,calc(5 * var(--vh)),21px) + 3px);border-radius:0;background:rgba(10,6,4,.85);border-top:1px solid rgba(227,201,138,.5);border-bottom:1px solid rgba(227,201,138,.5)}
+#prep .pc-nm span{font-size:clamp(11px,calc(3.7 * var(--vh)),16px);text-shadow:0 1px 2px #000}
+#prep .pc-cost{left:3px;right:3px;top:auto;bottom:3px;justify-content:center;border-radius:0 0 6px 6px;border:0;background:rgba(10,6,4,.92);height:clamp(15px,calc(5 * var(--vh)),21px)}
+#prep .pc-cost em{font-style:normal;margin-left:6px;color:#e5d8c8;font-size:.85em}
+#prep .pc.empty{font-size:22px}
+/* 卡池小卡：只留稀有度、名字 */
+#prep .roster-grid .pc-cost,#prep .roster-grid .pc-nat,#prep .roster-grid .pc>.role-i{display:none}
+#prep .roster-grid .pc-nm{bottom:3px;border-radius:0 0 6px 6px;border-bottom:0}
+#prep .roster-grid .pc-nm span{font-size:clamp(10px,calc(3 * var(--vh)),13px)}
+#prep .roster-grid .pc-rar{font-size:clamp(11px,calc(3.6 * var(--vh)),15px)}
+
+#prep .pool-col{height:calc(29 * var(--vh))}
+#prep .pc-nm{bottom:3px;padding:2px 4px;border-radius:0 0 6px 6px;border-bottom:0;justify-content:space-between;gap:4px}
+#prep .pc-nm span{text-align:left}
+#prep #edGrid .pc-nm{padding-right:calc(clamp(30px,calc(10 * var(--vh)),44px) + 6px)}
+#prep #edGrid .pc-cost{left:auto;right:5px;bottom:5px;height:auto;padding:0 2px;background:none;border-radius:0;font-size:clamp(10px,calc(3.2 * var(--vh)),13px);z-index:5}
+#prep .pc-tier{left:4px;right:auto;top:calc(clamp(18px,calc(6.4 * var(--vh)),28px) + 6px);min-width:0;height:auto;padding:0 4px;font-size:clamp(9px,calc(2.8 * var(--vh)),12px)}
+#prep .roster-grid .pc-tier{display:none}
+#prep .pc[data-fr="LR"] .pc-rar{background:linear-gradient(180deg,rgba(10,6,4,.95),rgba(10,6,4,.75));-webkit-background-clip:border-box;background-clip:border-box;color:#fff;text-shadow:0 0 4px #ff9bd0,0 0 6px #9ff0ff}
+#prep .pc-rar{padding:0 6px 1px;font-size:clamp(11px,calc(3.8 * var(--vh)),17px)}
+#prep #prepGo{letter-spacing:.06em;font-size:clamp(14px,calc(4.6 * var(--vh)),20px)}
+
+#prep #edGrid .pc-nm{padding:2px 4px}
+#prep #edGrid .pc-nm span{text-align:center}
+#prep #edGrid .pc-cost{right:4px;left:auto;bottom:auto;top:calc(clamp(16px,calc(5.4 * var(--vh)),24px) + 8px);height:clamp(15px,calc(4.6 * var(--vh)),20px);padding:0 5px 0 3px;border-radius:999px;background:rgba(10,6,4,.85);border:1px solid rgba(255,224,138,.6)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
@@ -1100,6 +1186,11 @@ i.coin{display:inline-block;width:1em;height:1em;background:var(--icon_coin) cen
   <button id="ultBtn" class="cool"><img id="ultIco" alt=""><i id="ultSweep"></i><b id="ultNum">60</b><span id="ultTxt">隕石</span></button>
 </div>
 <div id="traits"></div><div id="traitPop" style="display:none"></div>
+<button id="bSet" aria-label="設定"><i style="background-image:var(--icon_settings)"></i></button>
+<div class="pop" id="bPop" style="display:none"><div class="dlg bdlg"><h3 class="gold-serif-title dlg-title">設定</h3>
+  <div class="dlg-act"><button class="btn-red" id="bSurr">投降</button><button class="btn-red dark" id="bLeave">離開遊戲</button></div>
+  <div class="b-aud"><button class="set-tg2" id="bBgm">背景音樂 ON</button><button class="set-tg2" id="bSfx">遊戲音效 ON</button></div>
+  <button class="ev-claim" id="bResume">繼續遊戲</button></div></div>
 <!-- ===== 大廳（Gemini 設計稿 2026-12-16） ===== -->
 <div class="ov" id="lobby" style="display:none"><main class="lobby-screen">
   <header class="top-bar">
@@ -1162,20 +1253,19 @@ i.coin{display:inline-block;width:1em;height:1em;background:var(--icon_coin) cen
       <button class="bare-ib setB" aria-label="設定"><i style="background-image:var(--icon_settings)"></i></button>
     </div>
   </header>
-  <section class="brown-panel squad-panel">
-    <div class="squad-header-bar"><div class="preset-tabs" id="prepTabs"></div><div class="squad-status-group"><button class="auto-btn" id="autoDeck">一鍵編隊</button><div id="prepSeries"></div><div class="tier1-check" id="prepCheck"></div></div></div>
-    <div id="edGrid"></div>
-  </section>
-  <section class="bottom-workspace">
-    <aside class="brown-panel prep-left-col">
-      <div><div class="sub-section-title">模式</div><div class="mode-row"><button class="mode-option active">AI 練習</button><button class="mode-option disabled" data-soon="即時對戰"><span>即時對戰</span><small>即將開放</small></button><button class="mode-option disabled" data-soon="好友房間"><span>好友房間</span><small>即將開放</small></button></div></div>
-      <div><div class="sub-section-title">大招</div><div class="ult-row" id="ultPick"></div></div>
-      <div class="left-footer-actions"><button class="btn-main-gold" id="prepGo">開始對戰</button></div>
-    </aside>
-    <div class="brown-panel roster-right-col">
-      <div class="roster-filters-top"><div class="nation-tabs" id="prepNat"></div><div class="filter-group" id="prepRar"></div><div class="filter-group" id="prepTier"></div></div>
-      <div class="roster-grid" id="edPool"></div>
+  <section class="prep-body">
+    <div class="main-col">
+      <section class="brown-panel squad-panel">
+        <div class="squad-head"><div class="preset-tabs" id="prepTabs"></div><div id="prepSeries"></div><div class="tier1-check" id="prepCheck"></div><button class="auto-btn" id="autoDeck">一鍵編隊</button></div>
+        <div id="edGrid"></div>
+      </section>
+      <section class="brown-panel pool-col">
+        <div class="pool-head"><span class="sec-title">卡池</span><div class="pool-search"><input id="poolQ" type="search" placeholder="搜角色名稱" autocomplete="off"></div>
+          <div class="pool-filters"><select id="poolNat"></select><select id="poolRar"></select><select id="poolTier"></select><select id="poolRole"></select></div><span class="pool-count" id="poolCount"></span></div>
+        <div class="pool-row"><button class="pool-arr" data-d="-1" aria-label="往左">‹</button><div class="roster-grid" id="edPool"></div><button class="pool-arr" data-d="1" aria-label="往右">›</button></div>
+      </section>
     </div>
+    <aside class="brown-panel ult-col"><div class="sec-title">大招</div><div class="ult-list" id="ultPick"></div><button class="btn-main-gold" id="prepGo">開始對戰</button></aside>
   </section>
 </main></div>
 <!-- 抽卡（D34、D73、D76～D78）：Gemini 抽卡稿＋設計圖的卡片扇形主視覺 -->
@@ -1453,7 +1543,7 @@ const ROLE_ICON = {坦克:'icon_role_vanguard', 鬥士:'icon_role_fighter', 刺�
 const ROLE_BY_ICON = Object.fromEntries(Object.entries(ROLE_ICON).map(([k, v]) => [v, k]));
 function roleOf(el){ const m = (el.getAttribute('style') || '').match(/icon_role_\w+/); return m ? ROLE_BY_ICON[m[0]] : ''; }
 ['pointerdown', 'click', 'pointerup'].forEach(t => document.addEventListener(t, e => {
-  const el = e.target.closest && e.target.closest('.card .role, .bc .brole'); if (!el) return;
+  const el = e.target.closest && e.target.closest('.card .role, .bc .brole, .pc .role-i'); if (!el) return;
   const card = el.closest('.dc'); if (card && !card.classList.contains('flip')) return;   // 還沒翻開的卡照常翻
   e.stopPropagation(); e.preventDefault(); if (t !== 'pointerdown') return;
   const name = roleOf(el); if (!name) return;
@@ -1956,7 +2046,7 @@ function newGame(nat = myNat, deck = null){
   G = {phase:'play', time:0, stage:'normal', loser:null, units:[], fx:[], shots:[], fields:[], banner:null, camX:0, selCard:-1,
     sides:[makeSide(0, pDeck, pNat, myUlt), makeSide(1, aiDeck(en), en, enUlt)]};
   for (const S of G.sides) computeBonus(S);
-  showBanner('對戰開始！', 1.6); traitKey = ''; traitOpen = null; $('traits').style.display = 'flex'; showTraitPop();
+  showBanner('對戰開始！', 1.6); traitKey = ''; traitOpen = null; $('traits').style.display = 'flex'; $('bSet').style.display = 'flex'; showTraitPop();
   buildHand();
 }
 function showBanner(text, dur = 2){ G.banner = {text, t:0, dur}; }
@@ -2426,7 +2516,7 @@ function aiThink(S){
 let last = performance.now();
 function frame(now){
   const dt = Math.min(.05, (now - last) / 1000); last = now;
-  if (G && G.phase === 'play') step(dt);
+  if (G && G.phase === 'play' && !G.paused) step(dt);
   render(); updateUI();
   requestAnimationFrame(frame);
 }
@@ -2473,14 +2563,23 @@ function grantXp(r){
   while (PF.xp >= pNeed(PF.lv)){ PF.xp -= pNeed(PF.lv); PF.lv++; PF.dia += LV_DIA; ups++; }
   savePF(); return {add, ups};
 }
-function endGame(r){
-  G.phase = 'end';
-  if (PF){ qTrack('games'); if (r === 'win') qTrack('wins'); }
-  const gx = grantXp(r);
+const SURR_FREE = 60;
+// 對戰中的設定（D94）：右上齒輪；投降、離開遊戲放最上面；AI 練習時打開會暫停
+function bAudTxt(){ for (const [k, id, t] of [['bgm', 'bBgm', '背景音樂'], ['sfx', 'bSfx', '遊戲音效']]){ const on = !PF || PF[k + 'On'] !== false; $(id).textContent = `${t} ${on ? 'ON' : 'OFF'}`; $(id).classList.toggle('off', !on); } }
+function resetBConfirm(){ $('bSurr').textContent = '投降'; $('bSurr').dataset.n = ''; $('bLeave').textContent = '離開遊戲'; $('bLeave').dataset.n = ''; }
+function endGame(r, surr = false){
+  G.phase = 'end'; G.paused = false; $('bPop').style.display = 'none';
+  const counts = !(surr && G.time < SURR_FREE);   // D94：開場 1 分鐘內投降不給經驗、不算任務
+  if (PF && counts){ qTrack('games'); if (r === 'win') qTrack('wins'); }
+  const gx = counts ? grantXp(r) : null;
+  if (surr) return finishEnd(r, gx, '投降');
+  finishEnd(r, gx);
+}
+function finishEnd(r, gx, howTxt){
   const [Pl, En] = G.sides;
   document.getElementById('endTitle').textContent = r === 'win' ? '勝利' : '落敗';
   document.getElementById('emblem').style.backgroundImage = `var(--${r === 'win' ? 'emblem_victory' : 'emblem_defeat'})`;
-  const how = Pl.hp <= 0 || En.hp <= 0 ? '推爆主堡' : G.stage === 'sudden' ? '驟死加時' : '時間到，比主堡血量';
+  const how = howTxt || (Pl.hp <= 0 || En.hp <= 0 ? '推爆主堡' : G.stage === 'sudden' ? '驟死加時' : '時間到，比主堡血量');
   const row = (k, v) => `<span><b>${k}</b>${v}</span>`;
   document.getElementById('endText').innerHTML = `<div class="hd">${how}</div>` +
     row('我方主堡', `${Math.round(Pl.hp / Pl.maxHp * 100)}%`) + row('對手主堡', `${Math.round(En.hp / En.maxHp * 100)}%`) +
@@ -2702,17 +2801,16 @@ function portrait(id){
 const handEl = document.getElementById('hand');
 function buildHand(){
   handEl.innerHTML = '';
-  for (let i = 0; i < 10; i++){ const el = document.createElement('div'); el.className = 'card'; el.dataset.i = i;
-    el.innerHTML = '<img alt=""><div class="cd"></div><div class="cost"></div><div class="rt"></div><div class="role"></div><div class="nm"></div><div class="cdt"></div>';
+  for (let i = 0; i < 10; i++){ const el = document.createElement('div'); el.className = 'pc hc'; el.dataset.i = i;
+    el.innerHTML = '<img alt=""><div class="cd"></div><span class="pc-cost"><i class="coin"></i><b></b></span><b class="pc-rar"></b><i class="role-i"></i><div class="pc-nm"><span></span></div><div class="cdt"></div>';
     el.addEventListener('pointerdown', e => { e.stopPropagation(); onCard(i); }); handEl.appendChild(el); }
 }
 function fillCard(el, id, S, i){
   const d = DEFS[id];
-  if (el.dataset.id !== id){ el.dataset.id = id; el.querySelector('img').src = portrait(id); el.querySelector('.cost').textContent = d.cost; el.querySelector('.rt').textContent = d.rar;
-    el.style.setProperty('--frame', `var(--${RAR_FRAME[d.rar]})`); el.dataset.fr = d.rar;              // 卡框＝稀有度（UI 決策 6）
-    // 兵種圖示不分顏色（UI 決策 1）
-    const r = el.querySelector('.role'); r.style.backgroundImage = `var(--${ROLE_ICON[d.role]})`; r.title = d.role;
-    el.querySelector('.nm').textContent = d.name; el.title = d.sk ? `${d.sk.name}（魔力 ${d.sk.max}）` : d.pa ? d.pa.name : ''; }
+  if (el.dataset.id !== id){ el.dataset.id = id; el.querySelector('img').src = portrait(id); el.querySelector('.pc-cost b').textContent = d.cost; el.querySelector('.pc-rar').textContent = d.rar;
+    el.dataset.fr = d.rar;              // 框色＝稀有度（UI 決策 6；2026-12-17 改成編隊同款 .pc）
+    const r = el.querySelector('.role-i'); r.style.backgroundImage = `var(--${ROLE_ICON[d.role]})`;   // 兵種圖示不分顏色（UI 決策 1）
+    el.querySelector('.pc-nm span').textContent = d.short; el.title = d.sk ? `${d.sk.name}（魔力 ${d.sk.max}）` : d.pa ? d.pa.name : ''; }
   if (S){ const lk = d.ch > S.chapter; el.classList.toggle('lock', lk);   // D27 未解鎖：頭像變暗＋標示階級
     if (lk) el.dataset.lock = `${ROMAN[d.ch]} 階`;
     el.classList.toggle('poor', !lk && d.cost > S.money);
@@ -2731,7 +2829,7 @@ const $ = id => document.getElementById(id);
 function updateUI(){
   if (!G) return; const S = G.sides[0];
   $('eNum').textContent = Math.floor(S.money); $('eCap').textContent = `/ ${S.cap}`; $('eFill').style.height = Math.min(100, S.money / S.cap * 100) + '%';
-  const cards = handEl.querySelectorAll('.card');
+  const cards = handEl.querySelectorAll('.pc');
   for (let i = 0; i < 10; i++){ fillCard(cards[i], S.deck[i], S, i); cards[i].classList.toggle('sel', G.selCard === i); }
   const up = $('upBtn');
   $('xpLv').textContent = `等級 ${S.chapter}`; $('xpCost').textContent = XP.buyStep;
@@ -2776,6 +2874,13 @@ function showTraitPop(){
 }
 document.addEventListener('pointerdown', e => { if (traitOpen && !e.target.closest('#traits,#traitPop')){ traitOpen = null; showTraitPop(); } });
 $('traitPop').addEventListener('pointerdown', e => e.stopPropagation());
+$('bSet').addEventListener('pointerdown', e => { e.stopPropagation(); if (!G || G.phase !== 'play') return; G.paused = true; resetBConfirm(); bAudTxt(); $('bPop').style.display = 'flex'; });
+$('bPop').addEventListener('pointerdown', e => e.stopPropagation());
+$('bResume').addEventListener('click', () => { $('bPop').style.display = 'none'; if (G) G.paused = false; });
+for (const [k, id] of [['bgm', 'bBgm'], ['sfx', 'bSfx']]) $(id).addEventListener('click', () => { if (!PF) return; PF[k + 'On'] = PF[k + 'On'] === false; if (PF[k + 'On'] && !PF[k]) PF[k] = 75; savePF(); bAudTxt(); });
+const twoTap = (b, ask) => { if (b.dataset.n === '1') return true; resetBConfirm(); b.dataset.n = '1'; b.textContent = ask; return false; };
+$('bSurr').addEventListener('click', e => { if (!G || !twoTap(e.currentTarget, '確定投降？')) return; endGame('lose', true); });
+$('bLeave').addEventListener('click', e => { if (!G || !twoTap(e.currentTarget, '確定離開？')) return; endGame('lose', true); $('end').style.display = 'none'; $('menuBtn').click(); });
 $('upBtn').addEventListener('pointerdown', e => { e.stopPropagation(); if (G && G.phase === 'play') buyXp(0); });
 $('ultBtn').addEventListener('pointerdown', e => { e.stopPropagation(); if (G && G.phase === 'play') ultimate(0); });
 $('homeBtn').addEventListener('pointerdown', e => { e.stopPropagation(); if (G) G.camX = 0; });
@@ -2899,17 +3004,20 @@ function deckValid(d){
   return '';
 }
 // ---------- 戰前準備・編隊（D15～D18、D85；大廳「AI 練習」→ 開始對戰，「編隊」→ 儲存編隊） ----------
-let prepFrom = 'ai', edDeck = slots10([]), edTab = '炎', edSlot = 0, edSel = -1, edRar = 'all', edTier = 0;
+let prepFrom = 'ai', edDeck = slots10([]), edTab = 'all', edSlot = 0, edSel = -1, edRar = 'all', edTier = 0, edRole = 'all', edQ = '';
+const ROLES_ALL = ['坦克', '鬥士', '刺客', '射手', '法師', '輔助'];
 for (const k in ULTS){ const b = document.createElement('button'); b.className = 'ult-option'; b.dataset.k = k;
   b.innerHTML = `<img src="${ASSETS[ULT_ICON[k]]}" alt=""><span>${ULTS[k].name}</span><small class="ult-lv">Lv.${ULT_LV[k]}</small>`;
   b.addEventListener('click', () => { if (!ultOpen(k)){ toast(`玩家等級 ${ULT_LV[k]} 解鎖`); return; } PF.ult = k; savePF(); renderEd(); }); $('ultPick').appendChild(b); }
-$$('#prep .mode-option.disabled').forEach(b => b.addEventListener('click', () => toast(`${b.dataset.soon}即將開放`)));
 function edCommit(){ PF.decks[edSlot] = edDeck.slice(); savePF(); }   // 編輯即時存進這一組
+function pcard(id, extra = ''){
+  const d = DEFS[id], el = document.createElement('div'); el.className = 'pc' + extra; el.dataset.fr = d.rar;
+  el.innerHTML = `<img alt="" src="${portrait(id)}"><i class="pc-nat" style="background-image:var(--${TRAIT_ICON[d.nat] || 'trait_fire'})"></i><span class="pc-cost"><i class="coin"></i>${d.cost}</span><span class="pc-tier">${ROMAN[d.ch]}</span><b class="pc-rar">${d.rar}</b>` +
+    `<i style="background-image:var(--${ROLE_ICON[d.role]})" class="role-i"></i><div class="pc-nm"><span>${d.short}</span></div>`;
+  return el;
+}
 function edCard(id){
-  const d = DEFS[id], el = document.createElement('div'); el.className = 'card' + (edDeck.includes(id) ? ' on' : '');
-  el.innerHTML = `<img alt="" src="${portrait(id)}"><div class="cost">${d.cost}</div><div class="role"></div><div class="rt">${d.rar}</div><div class="nm">${d.short}</div>`;
-  el.style.setProperty('--frame', `var(--${RAR_FRAME[d.rar]})`); el.dataset.fr = d.rar;
-  el.querySelector('.role').style.backgroundImage = `var(--${ROLE_ICON[d.role]})`;
+  const el = pcard(id, edDeck.includes(id) ? ' on' : '');
   el.addEventListener('click', () => {
     const k = edDeck.indexOf(id);
     if (k >= 0){ edDeck[k] = null; if (edSel === k) edSel = -1; }
@@ -2920,16 +3028,15 @@ function edCard(id){
 }
 function edSwap(i, j){ if (i === j) return; const t = edDeck[i]; edDeck[i] = edDeck[j]; edDeck[j] = t; edCommit(); }
 function slotEl(i){
-  const id = edDeck[i], el = document.createElement('div'); el.dataset.slot = i;
-  if (!id){ el.className = 'card empty' + (edSel === i ? ' sel' : ''); }
+  const id = edDeck[i]; let el;
+  if (!id){ el = document.createElement('div'); el.className = 'pc empty' + (edSel === i ? ' sel' : ''); el.textContent = i + 1; }
   else {
-    const d = DEFS[id]; el.className = 'card' + (edSel === i ? ' sel' : '');
-    el.innerHTML = `<img alt="" src="${portrait(id)}"><div class="cost">${d.cost}</div><div class="role"></div><div class="rt">${d.rar}</div><div class="nm">${d.short}</div><button class="rm" aria-label="移出編隊">✕</button>`;
-    el.style.setProperty('--frame', `var(--${RAR_FRAME[d.rar]})`); el.dataset.fr = d.rar;
-    el.querySelector('.role').style.backgroundImage = `var(--${ROLE_ICON[d.role]})`;
+    el = pcard(id, edSel === i ? ' sel' : '');
+    el.insertAdjacentHTML('beforeend', '<button class="rm" aria-label="移出編隊">✕</button>');
     el.querySelector('.rm').addEventListener('pointerdown', e => e.stopPropagation());
     el.querySelector('.rm').addEventListener('click', e => { e.stopPropagation(); edDeck[i] = null; edSel = -1; edCommit(); renderEd(); });
   }
+  el.dataset.slot = i;
   el.addEventListener('pointerdown', e => edDown(e, i, el));
   return el;
 }
@@ -2969,7 +3076,7 @@ function edChips(box, items, cur, set){
     b.addEventListener('click', () => { set(k); renderEd(); }); $(box).appendChild(b); }
 }
 function renderEd(){
-  refreshCur();
+  refreshCur(); poolFilters();
   $('prepTabs').innerHTML = '';
   for (let i = 0; i < 10; i++){ const b = document.createElement('button'); b.className = 'preset-btn' + (i === edSlot ? ' active' : '') + (deckValid(PF.decks[i]) ? ' bad' : ''); b.textContent = i + 1;
     b.addEventListener('click', () => { edSlot = i; PF.deckIdx = i; savePF(); edDeck = slots10(PF.decks[i]); edSel = -1; renderEd(); }); $('prepTabs').appendChild(b); }
@@ -2983,17 +3090,27 @@ function renderEd(){
   $$('#ultPick .ult-option').forEach(x => { x.classList.toggle('active', x.dataset.k === PF.ult); x.classList.toggle('locked', !ultOpen(x.dataset.k)); });
   const go = $('prepGo'); go.textContent = prepFrom === 'ai' ? '開始對戰' : '儲存編隊'; go.classList.toggle('dis', prepFrom === 'ai' && !!msg);
   const grid = $('edGrid'); grid.innerHTML = ''; for (let i = 0; i < 10; i++) grid.appendChild(slotEl(i));
-  $('prepNat').innerHTML = '';
-  for (const k in NATIONS){ const b = document.createElement('button'); b.className = 'nation-tab' + (k === edTab ? ' active' : ''); b.textContent = NATIONS[k].name; b.style.setProperty('--nc', NATIONS[k].col);
-    b.addEventListener('click', () => { edTab = k; renderEd(); }); $('prepNat').appendChild(b); }
-  edChips('prepRar', [['all', '全部'], ...['N', 'R', 'SR', 'UR', 'LR'].map(k => [k, k])], edRar, k => edRar = k);
-  edChips('prepTier', [[0, '全階'], ...[1, 2, 3, 4, 5].map(t => [t, ROMAN[t]])], edTier, k => edTier = k);
-  const pool = $('edPool'), keep = pool.scrollTop; pool.innerHTML = '';
-  const ids = ALL_IDS.filter(id => DEFS[id].nat === edTab && owns(id) && (edRar === 'all' || DEFS[id].rar === edRar) && (!edTier || DEFS[id].ch === edTier));
+  const pool = $('edPool'), keep = pool.scrollLeft; pool.innerHTML = '';
+  const q = edQ.trim();
+  const ids = ALL_IDS.filter(id => { const d = DEFS[id]; return owns(id) && (edTab === 'all' || d.nat === edTab) && (edRar === 'all' || d.rar === edRar) && (!edTier || d.ch === edTier) && (edRole === 'all' || d.role === edRole) && (!q || d.name.includes(q)); });
   for (const id of sortDeck(ids)) pool.appendChild(edCard(id));
-  if (!ids.length) pool.innerHTML = '<p class="empty-note">沒有符合的卡片，去抽卡吧！</p>';
-  pool.scrollTop = keep;
+  if (!ids.length) pool.innerHTML = '<p class="empty-note">沒有符合的卡片</p>';
+  $('poolCount').textContent = `共 ${ids.length} 張`;
+  pool.scrollLeft = keep;
 }
+// 卡池篩選（下拉＋搜尋，國家變多時不用左右滑分頁）
+function poolSel(id, items, cur, set){
+  const el = $(id); el.innerHTML = items.map(([k, t]) => `<option value="${k}">${t}</option>`).join(''); el.value = String(cur);
+  el.onchange = () => { set(el.value); renderEd(); }; el.classList.toggle('on', String(cur) !== String(items[0][0]));
+}
+function poolFilters(){
+  poolSel('poolNat', [['all', '全部國家'], ...Object.keys(NATIONS).map(k => [k, NATIONS[k].name])], edTab, v => edTab = v);
+  poolSel('poolRar', [['all', '稀有度'], ...['N', 'R', 'SR', 'UR', 'LR'].map(k => [k, k])], edRar, v => edRar = v);
+  poolSel('poolTier', [[0, '階級'], ...[1, 2, 3, 4, 5].map(t => [t, `${ROMAN[t]} 階`])], edTier, v => edTier = +v);
+  poolSel('poolRole', [['all', '兵種'], ...ROLES_ALL.map(k => [k, k])], edRole, v => edRole = v);
+}
+$('poolQ').addEventListener('input', e => { edQ = e.target.value; renderEd(); });
+$$('#prep .pool-arr').forEach(b => b.addEventListener('click', () => { const g = $('edPool'); g.scrollLeft += +b.dataset.d * g.clientWidth * .8; }));
 // ---------- 一鍵編隊（D86）：每階 2 隻＋主力國家優先 ----------
 function autoDeck(){
   const own = ALL_IDS.filter(owns), score = {};
@@ -3019,7 +3136,7 @@ $('autoDeck').addEventListener('click', () => {
   const r = autoDeck(); edDeck = r.deck; edSel = -1; edTab = r.main; edCommit(); renderEd(); toast(`已依${NATIONS[r.main].name}自動編好編隊 ${edSlot + 1}`);
 });
 function openPrep(from){ prepFrom = from; edSlot = PF.deckIdx; edDeck = slots10(PF.decks[edSlot]); edSel = -1;
-  edTab = filled(edDeck).length ? mainNat(edDeck) : PF.starter; show('prep'); }
+  show('prep'); }
 function renderPrep(){ renderEd(); }
 $('prepGo').addEventListener('click', () => {
   edCommit();
@@ -3437,7 +3554,7 @@ function start(nat, deck = null){
   newGame(nat, deck);
 }
 $('againBtn').addEventListener('click', () => start(mainNat(lastDeck || NATION_DECK[myNat]), lastDeck));
-$('menuBtn').addEventListener('click', () => { G = null; $('traits').style.display = 'none'; showTraitPop(); show('lobby'); });
+$('menuBtn').addEventListener('click', () => { G = null; $('traits').style.display = 'none'; $('bSet').style.display = 'none'; $('bPop').style.display = 'none'; showTraitPop(); show('lobby'); });
 function boot(){
   PF = loadPF();
   show('lobby');
